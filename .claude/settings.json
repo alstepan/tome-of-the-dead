@@ -18,7 +18,7 @@
       "Bash(python3:*)",
       "Bash(ollama run:*)",
       "Bash(ollama list)",
-      "Read(~/sources/zxspectrum/wazhack/**)"
+      "Read(~/sources/zxspectrum/tome-of-the-dead/**)"
     ],
     "deny": []
   }
