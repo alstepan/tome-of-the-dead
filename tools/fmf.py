@@ -18,7 +18,9 @@ stream (Z) of chunks: '$' x y16 w h16 + RLE planes (bitmap, attr[, hires attr]) 
 'N' rate screen timing = a new frame, 'X' = end.  RLE: a byte equal to the previous literal is followed by a count of
 further copies (0-255); after a count the next byte is always a literal.  Each plane resets the RLE.
 """
+import os
 import re
+import shutil
 import subprocess
 import sys
 import zlib
@@ -27,7 +29,8 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent.parent
-FFMPEG = "/opt/homebrew/bin/ffmpeg"
+FFMPEG = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
+FFPROBE = os.environ.get("FFPROBE") or shutil.which("ffprobe") or "ffprobe"
 PAPER = (24, 4)                       # paper origin in the 320x240 canvas: line 24, cell column 4
 
 
@@ -359,7 +362,7 @@ def video(path, outdir, border=True, scale=None, canvas=(1920, 1080)):
     (outdir / "border_fx.txt").write_text("\n".join(fx) + "\n")
     if pr.wait():
         sys.exit("ffmpeg failed")
-    probe = subprocess.run([FFMPEG.replace("ffmpeg", "ffprobe"), "-v", "error", "-show_entries",
+    probe = subprocess.run([FFPROBE, "-v", "error", "-show_entries",
                             "stream=codec_type,duration,nb_frames,r_frame_rate,profile,level,width,height",
                             "-of", "compact", str(out)], capture_output=True, text=True).stdout
     print(probe.strip())

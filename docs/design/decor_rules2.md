@@ -545,7 +545,7 @@ The model's atomic `group()` rolls back with a whole-map snapshot: the Z80 must 
 ~12 placement checks instead of ~13 fill tries; the fill shrinks 12 -> 6..8 tries); net within the +-15k T
 of §3, to be measured with the W13 profile (<= 135k T gate), not measured here.
 
-**Previews** (`<scratchpad>`):
+**Previews** (local scratch output, not committed):
 `decor2_sheet.png` and `d01_r1`, `d02_r6`, `d03_r9`, `d04_r9`, `d05_r8`, `d06_r6`, `d07_r10`, `d08_r4`
 (`_old.png` / `_new.png`): start (D1 CALM), plain LIT (D2), key room (D3), lair (D4), dead ends DARK (D5, D6),
 plain DIM (D7), plain LIT (D8); each has both storeys. Regenerate with `tools/decor_preview.py OUTDIR`.
