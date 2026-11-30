@@ -42,6 +42,7 @@ emulated machine runs; anchored at the end of the file (verified to ~2 frames on
 import contextlib
 import os
 import pickle
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -54,7 +55,8 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tests"))
 OUT = ROOT / "docs/release/itch"
 TMP = ROOT / "build/itch"
-FFMPEG = "/opt/homebrew/bin/ffmpeg"
+FFMPEG = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or "ffmpeg"
+FFPROBE = os.environ.get("FFPROBE") or shutil.which("ffprobe") or "ffprobe"
 
 
 # ------------------------------------------------------------------ screen rendering
@@ -271,7 +273,7 @@ def assemble(frames, audio_path, out, scale=6, canvas=None, marks=None, chapters
     if pr.wait():
         sys.exit("ffmpeg failed")
     try:
-        dur = float(subprocess.run([FFMPEG.replace("ffmpeg", "ffprobe"), "-v", "error", "-show_entries", "format=duration",
+        dur = float(subprocess.run([FFPROBE, "-v", "error", "-show_entries", "format=duration",
                                     "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout)
     except ValueError:
         dur = -1

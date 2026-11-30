@@ -24,7 +24,7 @@ the manager does. Flow:
 
 1. Manager reads the canvas and vendors its `project/Main.dc.html` into
    `assets/gfx/source/<name>.dc.html` (current: `tome-of-the-dead_sprites.dc.html`,
-   <claude-artifact-url>).
+   the canvas URL is private: the manager has it, it is not committed).
 2. You run `python3 tools/svg_sprites.py import` → per-frame 3-state `.grid`
    (`assets/gfx/sprites/grid/`) → `tools/gfx_convert.py --layout native` (the
    ONE packer) → `assets/gfx/sprites/<char>_<frame>.asm` + `index.asm` +
