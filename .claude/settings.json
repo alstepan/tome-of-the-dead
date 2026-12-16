@@ -17,8 +17,7 @@
       "Bash(nc:*)",
       "Bash(python3:*)",
       "Bash(ollama run:*)",
-      "Bash(ollama list)",
-      "Read(~/sources/zxspectrum/tome-of-the-dead/**)"
+      "Bash(ollama list)"
     ],
     "deny": []
   }

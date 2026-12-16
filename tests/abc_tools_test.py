@@ -13,13 +13,14 @@ from fractions import Fraction
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 import abc2wzm as a2w  # noqa: E402
+import repo_paths  # noqa: E402
 import tsx_model  # noqa: E402
 import wzm_ref  # noqa: E402
 
 
 def concepts_dir():
     for d in (os.environ.get("WZ_CONCEPTS"), os.path.join(REPO, "assets/sfx/concepts"),
-              "~/sources/zxspectrum/tome-of-the-dead/assets/sfx/concepts"):
+              os.path.join(repo_paths.main_checkout(), "assets/sfx/concepts")):
         if d and os.path.isdir(os.path.join(d, "short-melodies")):
             return d
     return None

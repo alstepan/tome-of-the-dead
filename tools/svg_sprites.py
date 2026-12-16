@@ -45,7 +45,7 @@ import gfx_convert  # noqa: E402  (the single packer)
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHEET = os.path.join(REPO, "assets/gfx/source/tome-of-the-dead_sprites.dc.html")
-ARTIFACT_URL = "<claude-artifact-url>"
+ARTIFACT_URL = os.environ.get("TOTD_CANVAS_URL", "<claude-artifact-url>")   # private link: not committed
 OUT_DIR = os.path.join(REPO, "assets/gfx/sprites")
 
 # Canvas ink hex -> (Spectrum colour index, BRIGHT). Anything else is an error:

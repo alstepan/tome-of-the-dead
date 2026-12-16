@@ -48,7 +48,6 @@ ROM_CANDIDATES = [
     os.environ.get("ZX_ROM48", ""),
     "/Applications/Fuse for macOS/Fuse.app/Contents/Resources/48.rom",
     "/Applications/zesarux.app/Contents/Resources/48.rom",
-    os.path.expanduser("~/zxspectrum/zx roms/48.rom"),
 ]
 ROM_CHARSET = 0x3D00
 

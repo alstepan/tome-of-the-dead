@@ -27,10 +27,12 @@ import os
 import re
 import sys
 
+import repo_paths
+
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_TSX = os.path.join(REPO, "assets/sfx/concepts/player-js/main.tsx")
-MAIN_CHECKOUT_TSX = ("~/sources/zxspectrum/tome-of-the-dead/assets/sfx/concepts/"
-                     "player-js/main.tsx")   # untracked in worktrees
+MAIN_CHECKOUT_TSX = os.path.join(repo_paths.main_checkout(),
+                                 "assets/sfx/concepts/player-js/main.tsx")   # untracked in worktrees
 OUTDIR = os.path.join(REPO, "assets/sfx/music/src")
 
 CUES = ["dungeon_crawl", "dangerous", "boss_fight", "level_complete", "game_win", "game_over"]
